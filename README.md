@@ -342,29 +342,6 @@ Monitoring is a later implementation stage, not an assumed current capability.
 
 Update the status only when the phase has been implemented and its evidence has been saved.
 
-## 🧯 Troubleshooting Checklist
-
-| Symptom | First checks |
-|---|---|
-| Jenkins job fails | Review console output, credentials and agent availability |
-| Docker build fails | Check Dockerfile path, build context and dependency installation |
-| Container exits | Run `docker logs smart-logistics` and inspect startup configuration |
-| Application is unreachable | Check port mapping, application bind address and security groups |
-| Terraform authentication fails | Verify AWS CLI identity and selected profile |
-| Terraform plan is unexpected | Check workspace, variables, region and state |
-| Ansible cannot connect | Check inventory address, SSH user, key permissions and security group |
-| Deployment health check fails | Inspect container logs, port configuration and health endpoint |
-
-Useful diagnostic commands:
-
-```bash
-docker ps -a
-docker logs smart-logistics
-docker inspect smart-logistics
-aws sts get-caller-identity
-terraform version
-ansible --version
-```
 
 ## 💰 Cost-Control Guidelines
 
@@ -375,23 +352,6 @@ ansible --version
 - Set AWS Budgets and billing alerts.
 - Never assume that a service is free merely because the project is a learning project.
 
-## 📸 Project Evidence
-
-Add screenshots only after the corresponding feature is working. Suggested evidence:
-
-```text
-docs/
-└── screenshots/
-    ├── application-local.png
-    ├── docker-container-running.png
-    ├── jenkins-pipeline-success.png
-    ├── terraform-apply-summary.png
-    ├── ansible-playbook-success.png
-    ├── ecr-image-published.png
-    └── application-health-check.png
-```
-
-Do not add placeholder screenshots or claim successful deployments without verifiable output.
 
 ## 🎓 Skills Demonstrated
 
