@@ -1,0 +1,94 @@
+---
+- name: Configure EC2 and deploy Smart Logistics
+  hosts: logistics
+  become: true
+  vars:
+    dockerhub_user: "{{ lookup('env', 'DOCKERHUB_USER') | default('your-dockerhub-username', true) }}"
+    image_tag: "{{ lookup('env', 'IMAGE_TAG') | default('latest', true) }}"
+    app_dir: /opt/smart-logistics
+
+  tasks:
+    - name: Install prerequisites
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - curl
+          - python3
+          - python3-pip
+        state: present
+        update_cache: true
+
+    - name: Create keyrings directory
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: "0755"
+
+    - name: Download Docker repository key
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        dest: /etc/apt/keyrings/docker.asc
+        mode: "0644"
+
+    - name: Add Docker apt repository
+      ansible.builtin.apt_repository:
+        repo: "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+        state: present
+        filename: docker
+
+    - name: Install Docker Engine and Compose plugin
+      ansible.builtin.apt:
+        name:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-buildx-plugin
+          - docker-compose-plugin
+        state: present
+        update_cache: true
+
+    - name: Ensure Docker is enabled and running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Create application directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - "{{ app_dir }}"
+        - "{{ app_dir }}/monitoring"
+        - "{{ app_dir }}/monitoring/grafana/provisioning/datasources"
+        - "{{ app_dir }}/monitoring/grafana/provisioning/dashboards"
+        - "{{ app_dir }}/monitoring/grafana/dashboards"
+
+    - name: Copy production compose file
+      ansible.builtin.template:
+        src: templates/docker-compose.prod.yml.j2
+        dest: "{{ app_dir }}/docker-compose.yml"
+        mode: "0644"
+
+    - name: Copy Prometheus configuration
+      ansible.builtin.copy:
+        src: ../monitoring/prometheus.yml
+        dest: "{{ app_dir }}/monitoring/prometheus.yml"
+        mode: "0644"
+
+    - name: Copy Grafana provisioning and dashboard
+      ansible.builtin.copy:
+        src: "{{ item.src }}"
+        dest: "{{ app_dir }}/{{ item.dest }}"
+        mode: "0644"
+      loop:
+        - { src: "../monitoring/grafana/provisioning/datasources/datasource.yml", dest: "monitoring/grafana/provisioning/datasources/datasource.yml" }
+        - { src: "../monitoring/grafana/provisioning/dashboards/dashboard.yml", dest: "monitoring/grafana/provisioning/dashboards/dashboard.yml" }
+        - { src: "../monitoring/grafana/dashboards/smart-logistics.json", dest: "monitoring/grafana/dashboards/smart-logistics.json" }
+
+    - name: Pull and start application stack
+      ansible.builtin.command:
+        cmd: docker compose up -d
+        chdir: "{{ app_dir }}"
+      changed_when: true
