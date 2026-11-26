@@ -189,41 +189,6 @@ Install the tools required for the phase you are working on:
 
 Kubernetes, Helm, Prometheus and Grafana are optional until their respective phases begin.
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Prince16605/smart-logistics.git
-cd smart-logistics
-```
-
-### 2. Create a working branch
-
-```bash
-git checkout -b feature/initial-setup
-```
-
-### 3. Build and run the application container
-
-After the application and Dockerfile have been added:
-
-```bash
-docker build -t smart-logistics:dev -f docker/Dockerfile .
-docker run -d --name smart-logistics -p 8080:8080 smart-logistics:dev
-docker ps
-```
-
-The application port `8080` is a proposed example. Update it to match the actual application configuration.
-
-### 4. Check the application
-
-When a health endpoint is implemented, verify it with:
-
-```bash
-curl -i http://localhost:8080/health
-```
-
-Expected result should be an HTTP success response. The endpoint must exist in the application before this check can pass.
-
 ## ☁️ AWS Infrastructure — Terraform
 
 Terraform will be used to provision the minimum AWS resources needed for the selected deployment design.
