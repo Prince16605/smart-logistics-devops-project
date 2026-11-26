@@ -406,9 +406,6 @@ As implementation progresses, this project can demonstrate:
 - Secure image publishing and deployment practices
 - Health checks, observability and operational troubleshooting
 
-## 🎤 Interview Explanation
-
-> Smart Logistics is a DevOps portfolio project focused on automating the delivery of a logistics application. The planned workflow uses GitHub for source control, Jenkins for CI/CD, Docker for packaging, Terraform for AWS infrastructure and Ansible for server configuration. The pipeline is designed to validate and test code, build and scan a versioned image, publish it to a registry, deploy it and verify application health. Monitoring and orchestration are planned follow-up stages. I distinguish implemented features from planned work and keep deployment evidence with the repository.
 
 ## 👤 Author
 
