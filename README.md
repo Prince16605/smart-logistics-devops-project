@@ -58,7 +58,6 @@ The DevOps platform aims to answer these questions:
 
 ## 🏗️ Target Architecture
 
-The diagram shows the intended end-to-end workflow. Individual components become active as their implementation phases are completed.
 
 ```mermaid
 flowchart LR
@@ -70,13 +69,11 @@ flowchart LR
     Docker --> Scan[Image Security Scan]
     Scan --> Registry[Container Registry]
     Registry --> Deploy[Deployment]
-    Terraform[Terraform] --> AWS[AWS Infrastructure]
-    Ansible[Ansible] --> Host[Configured Linux Host]
-    AWS --> Host
-    Deploy --> Host
-    Host --> App[Smart Logistics Application]
+    Deploy --> Host[AWS Host]
+    Host --> App[Smart Logistics App]
     App --> Monitor[Monitoring and Alerts]
 ```
+
 
 ### Component responsibilities
 
